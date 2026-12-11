@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\emergencystretch}{2em}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\title{An interlaced digital sequence with bounded smooth discrepancy}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed dimension we construct an explicit sequence on the torus whose unnormalized discrepancy against translated, independently rescaled products of compactly supported $C^2$ functions is bounded uniformly in the prefix length and the spatial scales. The construction uses polynomial residue classes over a finite field and digit interlacing. A separate summation-by-parts estimate and a time quadrature estimate yield bounded smooth discrepancy in the sense of Chow and Technau, giving an affirmative answer to their Question 5.1 (arXiv:2409.17006v1) for arbitrary sequences. The sequence is not required to be a Kronecker sequence; no conclusion about Littlewood's conjecture follows.
+\end{abstract}
+\section{Statement and context}
+Write $\T=\mathbb R/\mathbb Z$ with probability Haar measure. For $d\ge1$, let $\omega_i\in C_c^2(\mathbb R)$, $1\le i\le d$, be fixed functions supported in $[-2,2]$. For $\gamma\in\mathbb R^d$ and $0<\rho_i<1/2$, define
+\[
+ f(x)=\prod_{i=1}^d f_i(x_i),\qquad
+ f_i(y)=\sum_{a\in\mathbb Z}\omega_i((a+y-\gamma_i)/\rho_i).
+\]
+Its integral is $\mu_f=\prod_i\rho_i\int_{\mathbb R}\omega_i$. All constants below may depend on the dimension, base and fixed functions, but not on translations, widths or lengths.
+
+\begin{theorem}\label{thm:main}
+There is an explicit sequence $(x_n)_{n\ge0}\subset\T^d$, independent of the test functions, such that
+\[
+ \sup_{M\in\mathbb Z_{\ge0},\,\gamma,\,\rho}\left|\sum_{n=0}^{M-1}f(x_n)-M\mu_f\right|<\infty.
+\]
+Extend it to negative indices by $x_{-n}=-x_n$ for $n\ge1$. For any fixed $\omega_0\in C_c^1(\mathbb R)$ supported in $[-2,2]$, it also satisfies, uniformly in $N\ge1,\gamma,\rho$,
+\[
+ \left|\sum_{n\in\mathbb Z}\omega_0(n/N)f(x_n)
+       -N\Big(\int_{\mathbb R}\omega_0\Big)\mu_f\right|\ll 1.
+\]
+\end{theorem}
+Chow and Technau \cite{CT}, equations (1.3)--(1.6) and the subsequent definition for general sequences, use a fixed tuple of nonnegative $C^\ell$ functions ($\ell\ge3$), supported in $[-2,2]$, with nonnegative Fourier transforms and positive integrals. Their supremum is over translations and independently chosen widths as above. The second estimate in Theorem~\ref{thm:main} is exactly their count minus expected count, with the time function denoted here by $\omega_0$. It works for every such fixed tuple, and in fact does not require either positivity condition. The bound depends on the functions, not merely on $\ell$. In particular it does not assert a bound over arbitrarily rescaled test amplitudes.
+
+The construction uses the standard digit-interlacing operation (see, e.g., \cite[Definition 6.14]{DKS}). We give the residue count and the local error argument explicitly, since fixed-scale integration estimates alone do not imply the uniformity in $\rho$ required here.
+\section{Construction and exact counts}
+Choose a prime $b\ge2d$ and distinct elements $u_1,\ldots,u_{2d}$ in $\mathbb F_b$. For $d=2$ one can take $b=5$ and $u_j=j-1$. For the base-$b$ expansion $n=\sum_{j\ge0}n_jb^j$, put $P_n(T)=\sum_{j\ge0}n_jT^j\in\mathbb F_b[T]$. Let $c_{a,r}(n)\in\{0,\ldots,b-1\}$ represent the coefficient of $T^{r-1}$ in $P_n(u_a+T)$ ($r\ge1$). Set
+\[
+ x_{n,i}=\sum_{r\ge1}\left(c_{2i-1,r}(n)b^{-(2r-1)}
+                         +c_{2i,r}(n)b^{-2r}\right).
+\]
+The sums terminate; in particular the chosen digits give unambiguous half-open grid membership.
+\begin{lemma}\label{lem:counts}
+In an aligned block $B(A,m)=[Ab^m,(A+1)b^m)\cap\mathbb Z$, for $A,m\ge0$, every prescription of the initial $r_a\ge0$ digits of stream $a$, with $R=\sum_a r_a\le m$, occurs exactly $b^{m-R}$ times.
+\end{lemma}
+\begin{proof}
+The coefficients of degrees $\ge m$ of $P_n$ are fixed on the block. The lower-degree part runs once over all polynomials of degree $<m$. The prescriptions are residue conditions modulo $(T-u_a)^{r_a}$ (omitting zero depths). The moduli are pairwise coprime. The Chinese remainder theorem identifies their product quotient, of dimension $R$ over $\mathbb F_b$, with the collection of all prescriptions. Reduction from polynomials of degree $<m$ is onto and has kernel of dimension $m-R$. Adding the fixed upper part only translates the residues.
+\end{proof}
+\section{A local integration estimate}
+For each coordinate choose an integer $k_i\ge0$ with
+\[
+ \rho_i\le h_i=b^{-2k_i}<b^2\rho_i,
+ \qquad K=2\sum_i k_i.
+\]
+Partition the torus into half-open boxes of side lengths $h_i$. Each box fixes $k_i$ initial digits in each of its two streams. At most a constant depending on $d$ of the boxes can meet the support of $f$: a coordinate support is the projection of an interval of length $4\rho_i\le4h_i$ (or is smaller), so at most six grid intervals per coordinate suffice. The same argument includes a support crossing the torus seam.
+
+Fix a cell $C=\prod_i[a_i,a_i+h_i)$ and write $g_i(y)=f_i(a_i+h_i y)$, $0\le y\le1$. By compact support and $h_i/\rho_i<b^2$, all $\|g_i^{(j)}\|_\infty$, $0\le j\le2$, are bounded uniformly in the cell and scales. Indeed, for any fixed $y$ only a bounded number of integer translates occur (the support in the argument has length at most $4\rho_i<2$). Put $g(y)=\prod_i g_i(y_i)$.
+
+If $m\ge K$, Lemma~\ref{lem:counts} gives exactly $b^s$ points in $C$ from $B(A,m)$, where $s=m-K$. After rescaling, their coordinates are obtained by interlacing the remaining streams, with the first digit now at position one or two. Any prescription of $r_a$ further initial digits with total $\le s$ occurs exactly $b^{s-\sum_a r_a}$ times. We prove the following estimate for the rescaled cell:
+\begin{lemma}\label{lem:local}
+Let $b^s$ interlaced points have the preceding exact-count property for residual streams. Then
+\[
+ \left|\sum_{y\text{ in cell}}g(y)-b^s\int_{[0,1]^d}g(y)\,dy\right|
+ \le C_d(s+1)^{2d-1}b^{-s},
+\]
+where the constant also depends on $b$ and the uniform bounds for the $g_i$ and their first two derivatives.
+\end{lemma}
+\begin{proof}
+Use the product probability space of $2d$ independent infinite streams of uniform base-$b$ digits. Interlacing sends its measure to Lebesgue measure on the cube: each finite digit prescription has the required product probability. Write $G$ for $g$ composed with interlacing. In stream $a$, let $E_{a,r}$ average the tail beyond digit $r$, holding the other streams fixed; $E_{a,0}$ averages that whole stream. Set $\Delta_{a,0}=E_{a,0}$ and $\Delta_{a,r}=E_{a,r}-E_{a,r-1}$ for $r\ge1$. These operators commute across distinct streams.
+
+For a multi-index $\mathbf r\in\mathbb Z_{\ge0}^{2d}$ put $G_{\mathbf r}=\prod_a\Delta_{a,r_a}G$ and $|\mathbf r|=\sum_a r_a$. We claim
+\begin{equation}\label{eq:diff}
+ \|G_{\mathbf r}\|_\infty\le C b^{-2|\mathbf r|}.
+\end{equation}
+For clarity, couple the two averages defining each positive-depth difference: keep the first $r_a-1$ digits, compare the actual $r_a$-th digit with an independently uniform one, and use the same independent uniform tail in both evaluations. Their interlaced spatial coordinates differ only in the single digit at position $2r_a-1$ or $2r_a$. Thus the magnitude of the coordinate increment is at most $(b-1)b^{1-2r_a}$. For several positive-depth streams take these couplings independently. The product of differences is the average of an alternating finite difference in the indicated coordinate increments; zero-depth operators merely average. There are at most two increments in each coordinate. By iterated one-variable fundamental theorem of calculus, its absolute value is bounded by the product of the increments times the supremum of the corresponding mixed derivative of $g$. That derivative exists and is bounded because $g$ is a product and each coordinate is differentiated at most twice. All intermediate points are in the cube (each coordinate varies between its two independent digit choices). This proves \eqref{eq:diff}, absorbing factors depending on $b,d$ into the constant.
+
+The sum over $0\le r_a\le R$ telescopes to $\prod_a E_{a,R}G$, which tends uniformly to $G$ by uniform continuity and the vanishing interlaced tails. The bound \eqref{eq:diff} gives absolute uniform convergence of the full multi-index expansion. Each $G_{\mathbf r}$ depends only on the indicated initial digits. Consequently the discrete average equals the product-space average for $|\mathbf r|\le s$. For the remainder the sum error is bounded by
+\begin{align*}
+ 2 C b^s\sum_{t>s}\binom{t+2d-1}{2d-1}b^{-2t}
+ &\le C'(s+1)^{2d-1}b^{-s}.
+\end{align*}
+The last bound follows by writing $t=s+1+j$ and summing a polynomial times a geometric sequence in $j$. This establishes the claim including $s=0$.
+\end{proof}
+\section{Arbitrary prefixes and the time function}
+The integral over a cell is $b^{-K}\int g$. Summing Lemma~\ref{lem:local} over the bounded number of cells meeting the support gives, for $m\ge K$, an unnormalized block error bounded by $C(m-K+1)^{2d-1}b^{-(m-K)}$. For any $M$, its base-$b$ expansion partitions $[0,M)$ from left to right into aligned blocks, with at most $b-1$ of each length $b^m$. Use the preceding bound on all blocks of length at least $b^K$. Their total error is bounded by the convergent series
+\[
+ C(b-1)\sum_{s\ge0}(s+1)^{2d-1}b^{-s}.
+\]
+The leftover interval has length $<b^K$ and starts at a multiple of $b^K$. It lies inside a single aligned block of length $b^K$, with exactly one point per cell. Hence at most a bounded number of leftover points meet the support. Their total contribution is bounded by a constant, and the expected contribution is bounded since $b^K|\mu_f|\ll b^K\prod_i\rho_i\le1$. This proves the first assertion of Theorem~\ref{thm:main}.
+
+For $n\in\mathbb Z$ put $e_n=f(x_n)-\mu_f$. The sums $\sum_{n=1}^j e_n$ are bounded uniformly by the prefix estimate and the bounded term at zero. The negative-index sums obey the same bound, since $f(-x)$ is a test of the same kind with reflected functions and translations, and has the same integral. Let $v_n=\omega_0(n/N)$. On either half-line the variation satisfies
+\[
+ \sum_n|v_{n+1}-v_n|\le\int_{\mathbb R}|\omega_0'(t)|\,dt.
+\]
+Discrete summation by parts on each half-line, and the single term at zero, therefore give $|\sum_n v_n e_n|\ll1$ independently of $N$.
+
+It remains to compare the discrete time mass with its continuous counterpart. For each $n$, compare $\omega_0(n/N)$ with $N\int_{n/N}^{(n+1)/N}\omega_0(t)\,dt$. The difference is bounded by the integral of $|\omega_0'|$ over that interval. Thus
+\[
+ \left|\sum_{n\in\mathbb Z}v_n-N\int_{\mathbb R}\omega_0\right|
+ \le \|\omega_0'\|_{L^1}.
+\]
+Multiplying by the bounded $\mu_f$ and adding the preceding summation-by-parts estimate proves the second assertion. The two errors are separate; no exact identity of the discrete and continuous time masses is needed.
+\section{Scope}
+The construction yields an affirmative answer to Question 5.1 of \cite{CT} in every fixed dimension. It relies on freedom to choose the point sequence, in particular on exact balance at digit-aligned blocks. For instance in dimension two and base five, the first coordinate places exactly one point in $[0,1/25)$ in each block of 25 consecutive indices starting at a multiple of 25. An irrational rotation could not have this property: by density of its starting phases, its 25-term indicator sum would be constant almost everywhere, whereas the Fourier coefficient at frequency one is the nonzero product of the interval coefficient and a finite geometric sum. The construction is not an argument for or against the boundedness of discrepancy for Kronecker sequences. It makes no claim about unsmoothed discrepancy.
+
+\paragraph{AI assistance.} The mathematical construction was developed with OpenAI Codex assistance. ChatGPT assisted in checking the literature, reconstructing the proof and preparing this manuscript. No claim of priority or independent human verification is made.
+\begin{thebibliography}{9}
+\bibitem{CT} S. Chow and N. Technau, \emph{Smooth discrepancy and Littlewood's conjecture}, arXiv:2409.17006v1 (2024), especially \S1.4 and Question 5.1. \url{https://arxiv.org/abs/2409.17006v1}.
+\bibitem{DKS} J. Dick, F. Y. Kuo and I. H. Sloan, \emph{High-dimensional integration: the quasi-Monte Carlo way}, Acta Numerica \textbf{22} (2013), 133--288, \S6.8. \url{https://doi.org/10.1017/S0962492913000044}.
+\end{thebibliography}
+\end{document}
